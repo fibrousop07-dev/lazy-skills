@@ -30,13 +30,18 @@
     },
     "impeccable": {
       "intent": "Design, redesign, critique, audit, or polish a frontend interface — visual hierarchy, spacing, typography, color, motion, cognitive load, anti-patterns, UX copy.",
-      "connects_to": ["a11y-audit"],
-      "connection_reason": "A polished interface can still fail basic accessibility (contrast, focus order, semantics) — worth checking before calling the design done, especially since visual polish and accessibility sometimes pull in different directions (e.g. low-contrast 'quiet' palettes)."
+      "connects_to": ["a11y-audit", "gsap-react"],
+      "connection_reason": "A polished interface can still fail basic accessibility (contrast, focus order, semantics) — worth checking before calling the design done, especially since visual polish and accessibility sometimes pull in different directions (e.g. low-contrast 'quiet' palettes). Separately, impeccable's own scope explicitly includes motion/micro-interactions — once a polish pass calls for animation in a React/Next.js codebase, gsap-react is the concrete implementation skill for it rather than hand-rolled CSS transitions."
     },
     "a11y-audit": {
       "intent": "Scan and fix WCAG 2.2 Level A/AA accessibility issues across React, Next.js, Vue, Angular, Svelte, and other frontend frameworks.",
       "connects_to": [],
       "connection_reason": "Leaf skill — the audit is the last step in this chain; its findings feed back into more impeccable/ui-ux-pro-max work only if issues are found, which isn't a fixed dependency."
+    },
+    "gsap-react": {
+      "intent": "Implement animation in React or Next.js using GSAP's useGSAP hook, refs, gsap.context(), and proper cleanup.",
+      "connects_to": [],
+      "connection_reason": "Leaf skill — once animation is implemented, further passes go back through impeccable/a11y-audit (e.g. checking prefers-reduced-motion, verifying the animation doesn't break focus order) rather than chaining forward to something new."
     }
   }
 }
