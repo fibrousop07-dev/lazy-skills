@@ -1,0 +1,27 @@
+{
+  "_comment": "Example dependency graph. Each entry describes one skill: what it's for, and which other skills it commonly needs alongside it. Add real entries here as you notice yourself chaining skills together on actual tasks — this file is meant to grow from observed usage, not be filled in speculatively.",
+  "_schema": {
+    "skill_name": {
+      "intent": "One sentence: what this skill is for.",
+      "connects_to": ["other-skill-name", "..."],
+      "connection_reason": "Why these skills tend to be needed together."
+    }
+  },
+  "skills": {
+    "db-query": {
+      "intent": "Write and run SQL queries against a project's database.",
+      "connects_to": ["sql-formatter", "schema-validator"],
+      "connection_reason": "Query results are more useful formatted, and queries that touch a schema the user hasn't described benefit from validation against the real schema before running."
+    },
+    "sql-formatter": {
+      "intent": "Format raw SQL into a consistent, readable style.",
+      "connects_to": [],
+      "connection_reason": "Leaf skill — formatting doesn't require anything else."
+    },
+    "schema-validator": {
+      "intent": "Check a SQL query or migration against the actual database schema for errors (missing columns, type mismatches, etc).",
+      "connects_to": [],
+      "connection_reason": "Leaf skill — validation is self-contained once it has schema access."
+    }
+  }
+}

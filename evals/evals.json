@@ -1,0 +1,26 @@
+{
+  "skill_name": "lazy-skills",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need to query my orders table for total revenue by month, make sure the SQL is properly formatted, and double-check it actually matches my schema before I run it against prod.",
+      "expected_output": "Orchestrator recognizes this as a 3-skill task (db-query → sql-formatter, schema-validator), consults skill_map.json or calls check_deps.py, and correctly identifies all three example skills as relevant. Should explain the multi-step workflow and dependencies.",
+      "files": [],
+      "test_name": "multi-skill-trigger"
+    },
+    {
+      "id": 2,
+      "prompt": "Can you just clean up the formatting on this SQL query? SELECT id,name,email FROM users WHERE status='active' ORDER BY created_at DESC",
+      "expected_output": "Orchestrator recognizes this as a single-skill task (formatting only). Should NOT read skill_map.json or call check_deps.py. Should format the query directly itself (no installed skill is assumed to exist for this) rather than pointing at a placeholder skill name. Zero graph-lookup overhead.",
+      "files": [],
+      "test_name": "single-skill-efficiency"
+    },
+    {
+      "id": 3,
+      "prompt": "Query the users table and then help me optimize the resulting SQL for performance.",
+      "expected_output": "Orchestrator correctly identifies db-query as the starting point, consults graph, finds that query-optimizer is not in the dependency map (missing skill). Should gracefully report this gap without failing — e.g. 'I can query with db-query, but there's no connected query-optimizer skill in the map yet. You might want to add one or use raw optimization guidance.' Task continues without error.",
+      "files": [],
+      "test_name": "missing-skill-handling"
+    }
+  ]
+}
