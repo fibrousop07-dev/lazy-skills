@@ -22,6 +22,21 @@
       "intent": "Check a SQL query or migration against the actual database schema for errors (missing columns, type mismatches, etc).",
       "connects_to": [],
       "connection_reason": "Leaf skill — validation is self-contained once it has schema access."
+    },
+    "ui-ux-pro-max": {
+      "intent": "Search a database of styles, color palettes, font pairings, and product types to pick a design direction for a web or mobile interface.",
+      "connects_to": ["impeccable"],
+      "connection_reason": "Picking a style/palette is the starting point, not the finish line — the resulting interface still needs a critique/polish pass to catch bland defaults, weak hierarchy, and rough edges before it's shippable."
+    },
+    "impeccable": {
+      "intent": "Design, redesign, critique, audit, or polish a frontend interface — visual hierarchy, spacing, typography, color, motion, cognitive load, anti-patterns, UX copy.",
+      "connects_to": ["a11y-audit"],
+      "connection_reason": "A polished interface can still fail basic accessibility (contrast, focus order, semantics) — worth checking before calling the design done, especially since visual polish and accessibility sometimes pull in different directions (e.g. low-contrast 'quiet' palettes)."
+    },
+    "a11y-audit": {
+      "intent": "Scan and fix WCAG 2.2 Level A/AA accessibility issues across React, Next.js, Vue, Angular, Svelte, and other frontend frameworks.",
+      "connects_to": [],
+      "connection_reason": "Leaf skill — the audit is the last step in this chain; its findings feed back into more impeccable/ui-ux-pro-max work only if issues are found, which isn't a fixed dependency."
     }
   }
 }
