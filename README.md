@@ -62,6 +62,20 @@ Add real entries to `references/skill_map.json` as you notice yourself chaining 
 }
 ```
 
+## ⚠️ Portability — the graph is environment-specific
+
+The `skill_map.json` in this repo currently references skills installed in *one particular environment* (a chain across `ui-ux-pro-max`, `impeccable`, `a11y-audit`, and `gsap-react`). These are just names on disk under someone's `~/.claude/skills/.agents/skills/` — they are **not guaranteed to exist wherever you install `lazy-skills`**.
+
+This is expected and handled gracefully: per Step 3 of `SKILL.md`, if a graph node doesn't resolve to an actually-installed skill, `lazy-skills` doesn't error — it proceeds without that skill and tells you about the mismatch. But it does mean the graph as shipped won't provide real routing value until you either:
+
+1. Install the same skills the graph references, or
+2. Rewrite `references/skill_map.json` to reflect whatever's actually installed in your own environment.
+
+Check what you actually have before trusting any edge in this file:
+```bash
+ls ~/.claude/skills/.agents/skills/
+```
+
 ## License
 
 MIT

@@ -100,3 +100,22 @@ honest and specific — it's what future-you (or future orchestrator runs)
 will use to decide whether the edge actually applies to a new task, so
 "these are usually used together" is worth less than "Y needs the schema
 that X just fetched."
+
+## A note on portability across environments
+
+Every skill name in `skill_map.json` only means something relative to
+*whichever machine's skill library it was written against*. This file
+started life pointing at skills installed in one specific environment; if
+you install `lazy-skills` somewhere else — a different machine, a fresh
+Claude Code setup, a cloud or remote session — none of those names are
+guaranteed to exist there. That's expected, not a bug: Step 3's guidance
+above ("if a skill name doesn't resolve... proceed without it and mention
+the mismatch") is exactly the mechanism that keeps this from breaking
+anything when it happens. You'll just get a mismatch note instead of
+useful routing until the graph is adapted.
+
+If you're installing this in a new environment, the fastest fix is to
+rewrite `skill_map.json` against *that* environment's actual installed
+skills rather than assuming the shipped example applies — check what's
+really there (list `~/.claude/skills/.agents/skills/` or the project-local
+equivalent) before trusting any edge in this file.
