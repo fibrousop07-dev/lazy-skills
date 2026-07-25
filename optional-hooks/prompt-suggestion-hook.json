@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "$json = [Console]::In.ReadToEnd() | ConvertFrom-Json; $p = $json.prompt; if (-not $p) { exit 0 }; $keywords = @(\"design\",\"ui\",\"ux\",\"component\",\"animation\",\"website\",\"styling\",\"layout\",\"color\",\"frontend\",\"accessib\",\"responsive\"); $matched = $false; foreach ($k in $keywords) { if ($p -imatch [regex]::Escape($k)) { $matched = $true; break } }; if ($matched) { $ctx = \"Relevant installed skills for this request: ui-ux-pro-max (design direction), design-taste-frontend (premium polish), gsap-react (animation), shadcn (components). If the task needs more than one of these together, lazy-skills routes automatically -- no need to invoke it by name.\"; $obj = @{ hookSpecificOutput = @{ hookEventName = \"UserPromptSubmit\"; additionalContext = $ctx } }; $obj | ConvertTo-Json -Compress }",
+            "statusMessage": "Scanning for design/UI keywords..."
+          }
+        ]
+      }
+    ]
+  }
+}
