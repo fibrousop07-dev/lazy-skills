@@ -3,14 +3,20 @@
   "_schema": {
     "skill_name": {
       "intent": "One sentence: what this skill is for.",
-      "connects_to": ["other-skill-name", "..."],
+      "connects_to": [
+        "other-skill-name",
+        "..."
+      ],
       "connection_reason": "Why these skills tend to be needed together."
     }
   },
   "skills": {
     "db-query": {
       "intent": "Write and run SQL queries against a project's database.",
-      "connects_to": ["sql-formatter", "schema-validator"],
+      "connects_to": [
+        "sql-formatter",
+        "schema-validator"
+      ],
       "connection_reason": "Query results are more useful formatted, and queries that touch a schema the user hasn't described benefit from validation against the real schema before running."
     },
     "sql-formatter": {
@@ -25,12 +31,17 @@
     },
     "ui-ux-pro-max": {
       "intent": "Search a database of styles, color palettes, font pairings, and product types to pick a design direction for a web or mobile interface.",
-      "connects_to": ["impeccable"],
+      "connects_to": [
+        "impeccable"
+      ],
       "connection_reason": "Picking a style/palette is the starting point, not the finish line — the resulting interface still needs a critique/polish pass to catch bland defaults, weak hierarchy, and rough edges before it's shippable."
     },
     "impeccable": {
       "intent": "Design, redesign, critique, audit, or polish a frontend interface — visual hierarchy, spacing, typography, color, motion, cognitive load, anti-patterns, UX copy.",
-      "connects_to": ["a11y-audit", "gsap-react"],
+      "connects_to": [
+        "a11y-audit",
+        "gsap-react"
+      ],
       "connection_reason": "A polished interface can still fail basic accessibility (contrast, focus order, semantics) — worth checking before calling the design done, especially since visual polish and accessibility sometimes pull in different directions (e.g. low-contrast 'quiet' palettes). Separately, impeccable's own scope explicitly includes motion/micro-interactions — once a polish pass calls for animation in a React/Next.js codebase, gsap-react is the concrete implementation skill for it rather than hand-rolled CSS transitions."
     },
     "a11y-audit": {
@@ -42,6 +53,72 @@
       "intent": "Implement animation in React or Next.js using GSAP's useGSAP hook, refs, gsap.context(), and proper cleanup.",
       "connects_to": [],
       "connection_reason": "Leaf skill — once animation is implemented, further passes go back through impeccable/a11y-audit (e.g. checking prefers-reduced-motion, verifying the animation doesn't break focus order) rather than chaining forward to something new."
+    },
+    "frontend-build": {
+      "intent": "Build a new page, app or component from scratch.",
+      "connects_to": [
+        "ui-ux-pro-max",
+        "anti-ai-glowup",
+        "accessibility",
+        "performance"
+      ],
+      "connection_reason": "Direction must be locked (tokens, anchor) before components; accessibility and performance are cheaper to fold in during the build than to retrofit."
+    },
+    "anti-ai-glowup": {
+      "intent": "Audit AI tells (P0/P1/P2), lock one Aesthetic Anchor, cycle themes, rewrite.",
+      "connects_to": [
+        "design-theory-pass",
+        "ui-ux-pro-max"
+      ],
+      "connection_reason": "The anchor's locked token set feeds the design pass; ui-ux-pro-max supplies palettes and fonts inside the anchor's allowed range."
+    },
+    "site-glow-up": {
+      "intent": "Orchestrated polish of an already built site.",
+      "connects_to": [
+        "anti-ai-glowup",
+        "de-ai-design",
+        "hand-redraw",
+        "motion-pass",
+        "de-ai-copy"
+      ],
+      "connection_reason": "Phases run in order because design changes tokens that later phases build on and copy changes last."
+    },
+    "ui-animation": {
+      "intent": "UI motion principles and measurement.",
+      "connects_to": [
+        "gsap-core",
+        "framer-motion-animator",
+        "motion-pass"
+      ],
+      "connection_reason": "Principles first, then the one library the project already uses."
+    },
+    "web-quality-audit": {
+      "intent": "Evidence-led audit of performance, accessibility, SEO and best practices.",
+      "connects_to": [
+        "core-web-vitals",
+        "accessibility",
+        "seo",
+        "best-practices"
+      ],
+      "connection_reason": "The audit surfaces which specialist skill to run for each failing category."
+    },
+    "playwright-best-practices": {
+      "intent": "Reliable Playwright tests.",
+      "connects_to": [
+        "e2e-testing-patterns",
+        "playwright-skill"
+      ],
+      "connection_reason": "Patterns skill covers suite structure; playwright-skill runs ad hoc browser checks."
+    },
+    "expo-overview": {
+      "intent": "Router for Expo and EAS work.",
+      "connects_to": [
+        "expo-router",
+        "expo-native-ui",
+        "expo-animation",
+        "expo-data-fetching"
+      ],
+      "connection_reason": "Overview owns shared setup rules; the specialists handle routing, UI, motion and data."
     }
   }
 }

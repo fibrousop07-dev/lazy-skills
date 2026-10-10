@@ -29,6 +29,7 @@ That's it. No slash command required. The `/lazy-skills` wrapper (see below) exi
 - **Zero overhead on single-skill tasks** — the dependency graph is only consulted when the task's shape actually warrants it.
 - **Graceful degradation** — if a graph edge points at a skill you don't have installed, it says so and keeps going instead of failing.
 - **Grows from real usage, not guesswork** — ships with one worked example; you add real edges as you notice yourself chaining skills together.
+- **Frontend mode** — a built-in catalog (`references/frontend_catalog.md`) of ~150 frontend skills (design, anti-AI polish, components, animation, frameworks, performance, accessibility, testing, Expo, Remotion) with default pipelines; routes UI tasks to at most three skills just-in-time.
 - **Optional prompt-keyword hint hook** — a companion `UserPromptSubmit` hook (see `optional-hooks/`) that scans your prompt for design/frontend keywords and surfaces relevant installed skills as context, deterministically (no LLM classifier, so it can't misfire and block your prompt).
 - **One-command bootstrap installer** — `bootstrap/install.sh` / `bootstrap/install.ps1` reinstall a known-good skill set from each skill's original author's repo, for parity across machines.
 

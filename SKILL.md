@@ -83,6 +83,10 @@ error — just proceed without it and mention the mismatch in your response
 so the user can update `skill_map.json` later. The graph is a hint, not a
 hard dependency system.
 
+## Frontend mode (awesome-frontend-skills)
+
+If the task is a UI or web job (build, polish, animate, audit, test, ship a site, app or component), read `references/frontend_catalog.md`. It indexes ~150 frontend skills by category and gives default pipelines. Classify the task, detect the stack from `package.json`, then load **at most three** skills just-in-time: one for the stack, one for design direction, one for the cross-cutting concern (accessibility, performance, testing). Prefer `anti-ai-glowup` to lock a design direction before decoration, and `site-glow-up` for polishing an existing site. Standalone entry point: `/awesome-frontend-skills`.
+
 ## Step 4: Grow the graph from real usage
 
 `references/skill_map.json` ships with one small worked example
